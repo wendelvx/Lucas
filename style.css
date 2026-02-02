@@ -1,0 +1,183 @@
+/* DICA PEDAGÓGICA: Variáveis (Custom Properties)
+   Pense nisso como um "balde" de cor. Se você mudar a cor aqui em cima, 
+   o site inteiro muda automaticamente. Isso facilita muito a manutenção!
+*/
+:root {
+    --cor-principal: #007a5e;    /* Verde Credisol: Transmite saúde e crescimento */
+    --cor-secundaria: #ff8c00;   /* Laranja: Transmite calor, proximidade e energia */
+    --cor-fundo: #fdfdfd;        /* Quase branco: Dá um aspecto limpo e leve */
+    --cor-texto: #333333;        /* Cinza escuro: Melhor para leitura do que o preto puro */
+    --cor-suave: #e8f5e9;        /* Verde bem clarinho para fundos de seção */
+}
+
+/* RESET: Remove as margens que os navegadores colocam por padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CONFIGURAÇÃO GLOBAL: Define como o texto se comporta em todo o site */
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* O CONTAINER é a ferramenta de "moldura". Ele impede que o texto encoste 
+   nas bordas da tela e mantém tudo organizado no centro. */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO (Navbar) */
+.navbar {
+    background: #fff;
+    padding: 1.2rem 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.3rem;
+    color: var(--cor-principal);
+}
+
+.logo span { color: var(--cor-secundaria); font-weight: 300; }
+
+.btn-contato-topo {
+    text-decoration: none;
+    color: var(--cor-principal);
+    border: 2px solid var(--cor-principal);
+    padding: 0.5rem 1rem;
+    border-radius: 50px; /* Bordas arredondadas = Acolhimento */
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-contato-topo:hover {
+    background: var(--cor-principal);
+    color: #fff;
+}
+
+/* SEÇÃO HERO: Onde o visual é mais forte */
+.hero {
+    padding: 4rem 0;
+    background: linear-gradient(to bottom, #fff, var(--cor-suave));
+    text-align: center;
+}
+
+.hero-text h1 {
+    font-size: 2.2rem;
+    color: var(--cor-principal);
+    margin-bottom: 1.5rem;
+}
+
+.hero-text h1 span { color: var(--cor-secundaria); }
+
+.hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.foto-perfil {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%; /* Foto redonda transmite mais amabilidade */
+    border: 8px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* BOTÕES DE AÇÃO */
+.btn-principal, .btn-whatsapp {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-principal:hover { transform: scale(1.05); }
+
+/* CARDS DE SERVIÇOS */
+.secao-servicos { padding: 5rem 0; }
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr; /* No celular, um card embaixo do outro */
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.card:hover { border-color: var(--cor-principal); }
+
+.card .emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+/* SEÇÃO ACOLHIMENTO: O Diferencial */
+.secao-acolhimento {
+    padding: 5rem 0;
+    background-color: var(--cor-principal);
+    color: #fff;
+    border-radius: 40px 40px 0 0; /* Curva suave no topo da seção */
+}
+
+.lista-beneficios {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.lista-beneficios li { margin-bottom: 0.8rem; font-weight: 500; }
+
+/* RODAPÉ */
+.rodape {
+    padding: 3rem 0;
+    text-align: center;
+    background: #f4f4f4;
+    font-size: 0.9rem;
+}
+
+/* DICA PEDAGÓGICA: Media Queries (Responsividade)
+   Aqui dizemos ao navegador: "Se a tela tiver mais que 768px (Tablet/PC), 
+   mude o comportamento destes itens".
+*/
+@media (min-width: 768px) {
+    .flex-hero {
+        display: flex;
+        align-items: center;
+        text-align: left;
+    }
+
+    .hero-text { flex: 1.5; }
+    .hero-img-container { flex: 1; text-align: right; }
+
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr); /* No PC, 3 colunas lado a lado */
+    }
+
+    .hero-text h1 { font-size: 3.5rem; }
+}
