@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Seu Nome | Consultor Credisol - Crédito com Cuidado</title>
+    <title>Seu Nome | Consultor Credisol - Crédito Humanizado</title>
     
     <link rel="stylesheet" href="style.css">
     
@@ -20,91 +19,75 @@
                 <strong>SEU NOME</strong> <span>CREDISOL</span>
             </div>
             
-            <nav>
-                <a href="#sobre" class="nav-link">Por que eu?</a>
-                <a href="#contato" class="btn-contato-topo">Quero Conversar</a>
-            </nav>
+            <div class="header-cta">
+                <a href="#contato" class="btn-contato-topo">Falar Agora</a>
+            </div>
         </div>
     </header>
 
     <main>
         <section class="hero">
             <div class="container flex-hero">
-                <div class="hero-text">
-                    <h1>Realizar seus planos não precisa ser <span>complicado.</span></h1>
-                    <p>Como parceiro oficial <strong>Credisol</strong>, meu papel é ouvir sua história e encontrar a solução de crédito que respeita seu bolso e seu futuro.</p>
+                <div class="hero-content">
+                    <h1>Crédito para quem <span>acredita no amanhã.</span></h1>
+                    <p>Como parceiro <strong>Credisol</strong>, eu não vendo apenas números, eu ofereço suporte para você realizar seus planos com segurança e sem letras miúdas.</p>
                     
-                    <a href="https://wa.me/5500000000000" class="btn-principal">Simular meu Crédito com Carinho</a>
+                    <a href="https://wa.me/5500000000000" class="btn-principal">Simular meu Crédito</a>
                 </div>
                 
-                <div class="hero-img-container">
-                    <img src="https://via.placeholder.com/450x450" alt="Sua Foto Sorrindo" class="foto-perfil">
+                <div class="hero-image">
+                    <img src="https://via.placeholder.com/400x400" alt="Sua Foto de Perfil" class="foto-perfil">
                 </div>
             </div>
         </section>
 
-        <section id="servicos" class="secao-servicos">
+        <section id="servicos" class="services">
             <div class="container">
-                <h2 class="titulo-central">Soluções feitas para você</h2>
+                <h2 class="text-center">Soluções Pensadas em Você</h2>
                 
                 <div class="grid-cards">
                     <article class="card">
-                        <div class="emoji">🌱</div>
-                        <h3>Empréstimo Pessoal</h3>
-                        <p>O fôlego que você precisa para organizar as contas ou começar um projeto novo.</p>
+                        <div class="icon">📈</div>
+                        <h3>Empréstimo Rápido</h3>
+                        <p>Dinheiro para organizar a vida ou investir no seu pequeno negócio.</p>
                     </article>
 
                     <article class="card">
-                        <div class="emoji">🏠</div>
+                        <div class="icon">🏠</div>
                         <h3>Financiamento</h3>
-                        <p>Realize o sonho do bem próprio com parcelas que não tiram seu sono.</p>
+                        <p>Apoio real para conquistar seus bens com parcelas que cabem no bolso.</p>
                     </article>
 
                     <article class="card">
-                        <div class="emoji">🤝</div>
-                        <h3>Microcrédito Credisol</h3>
-                        <p>Apoio direto para quem empreende e quer crescer com solidez.</p>
+                        <div class="icon">✨</div>
+                        <h3>Apoio Credisol</h3>
+                        <p>Consultoria humana para entender seu momento e oferecer a melhor taxa.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section id="sobre" class="secao-acolhimento">
-            <div class="container">
-                <div class="caixa-texto">
-                    <h2>Consultoria, não apenas venda.</h2>
-                    <p>Muitas pessoas têm medo de empréstimos. Meu trabalho na <strong>Credisol</strong> é garantir que você entenda cada etapa, sem letras miúdas e com total clareza.</p>
-                    <ul class="lista-beneficios">
-                        <li>✨ Atendimento humano (nada de robôs)</li>
-                        <li>✨ Melhores taxas para o seu perfil</li>
-                        <li>✨ Respeito ao seu momento financeiro</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="contato" class="contato">
+        <section id="contato" class="contact">
             <div class="container text-center">
-                <h2>Vamos dar esse passo juntos?</h2>
-                <p>Estou à disposição para tirar todas as suas dúvidas agora mesmo.</p>
+                <h2>Vamos conversar sobre seus planos?</h2>
+                <p>Estou pronto para te ouvir e encontrar a melhor solução.</p>
                 
-                <div class="botoes-contato">
-                    <a href="https://wa.me/5500000000000" class="btn-whatsapp">Falar comigo no WhatsApp</a>
-                    <p class="email-texto">Se preferir, mande um e-mail: <strong>seuemail@credisol.com.br</strong></p>
+                <div class="contact-box">
+                    <a href="https://wa.me/5500000000000" class="btn-whatsapp">Me chame no WhatsApp</a>
+                    <p class="email-info">Ou envie um e-mail: <strong>seuemail@credisol.com.br</strong></p>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="rodape">
+    <footer class="footer">
         <div class="container">
-            <p>&copy; <span id="ano-atual"></span> Seu Nome - Parceiro Credisol. <br> 
-            <small>Crédito sujeito a análise. Use com responsabilidade.</small></p>
+            <p>&copy; <span id="year"></span> Seu Nome - Credisol. Atendimento com transparência.</p>
         </div>
     </footer>
 
     <script>
-        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>

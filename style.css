@@ -1,183 +1,193 @@
-/* DICA PEDAGÓGICA: Variáveis (Custom Properties)
-   Pense nisso como um "balde" de cor. Se você mudar a cor aqui em cima, 
-   o site inteiro muda automaticamente. Isso facilita muito a manutenção!
-*/
+/* ==========================================================================
+   CONFIGURAÇÕES DE CORES (VARIÁVEIS)
+   DICA: Mude os códigos hexadecimais abaixo para alterar o site todo de uma vez!
+   ========================================================================== */
 :root {
-    --cor-principal: #007a5e;    /* Verde Credisol: Transmite saúde e crescimento */
-    --cor-secundaria: #ff8c00;   /* Laranja: Transmite calor, proximidade e energia */
-    --cor-fundo: #fdfdfd;        /* Quase branco: Dá um aspecto limpo e leve */
-    --cor-texto: #333333;        /* Cinza escuro: Melhor para leitura do que o preto puro */
-    --cor-suave: #e8f5e9;        /* Verde bem clarinho para fundos de seção */
+    --primary: #007a5e;      /* Verde Credisol: Transmite confiança e saúde financeira */
+    --secondary: #ff8c00;    /* Laranja: Transmite calor humano e acolhimento */
+    --bg-light: #f9fdfb;     /* Um branco levemente esverdeado para não cansar a vista */
+    --text-dark: #2d3436;    /* Um cinza quase preto, mais suave que o preto puro */
+    --white: #ffffff;
 }
 
-/* RESET: Remove as margens que os navegadores colocam por padrão */
+/* RESET: Remove as margens chatas que o navegador coloca por padrão */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* CONFIGURAÇÃO GLOBAL: Define como o texto se comporta em todo o site */
+/* Estilos Globais do Corpo da Página */
 body {
     font-family: 'Outfit', sans-serif;
-    background-color: var(--cor-fundo);
-    color: var(--text-main);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     line-height: 1.6;
+    overflow-x: hidden; /* Evita que o site "balance" para os lados no celular */
 }
 
-/* O CONTAINER é a ferramenta de "moldura". Ele impede que o texto encoste 
-   nas bordas da tela e mantém tudo organizado no centro. */
+/* CONTAINER: É a moldura que segura o conteúdo no meio da tela */
 .container {
     width: 90%;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
-/* CABEÇALHO (Navbar) */
+.text-center { text-align: center; }
+
+/* ==========================================================================
+   HEADER (TOPO) - FOCO EM RESPONSIVIDADE
+   ========================================================================== */
 .navbar {
-    background: #fff;
-    padding: 1.2rem 0;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-    position: sticky;
+    background: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    position: sticky; /* O topo "segue" o usuário quando ele desce a página */
     top: 0;
-    z-index: 100;
+    z-index: 1000;
 }
 
 .flex-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Logo de um lado, botão do outro */
     align-items: center;
+    flex-wrap: wrap; /* Se a tela for minúscula, ele pula linha para não quebrar */
 }
 
 .logo {
-    font-size: 1.3rem;
-    color: var(--cor-principal);
+    font-size: 1.1rem;
+    color: var(--primary);
 }
-
-.logo span { color: var(--cor-secundaria); font-weight: 300; }
+.logo span { color: var(--secondary); font-weight: 300; }
 
 .btn-contato-topo {
     text-decoration: none;
-    color: var(--cor-principal);
-    border: 2px solid var(--cor-principal);
+    color: var(--primary);
+    border: 2px solid var(--primary);
     padding: 0.5rem 1rem;
-    border-radius: 50px; /* Bordas arredondadas = Acolhimento */
-    font-weight: 600;
+    border-radius: 50px; /* Bordas arredondadas = Design amigável e moderno */
+    font-size: 0.85rem;
+    font-weight: 700;
     transition: 0.3s;
 }
 
 .btn-contato-topo:hover {
-    background: var(--cor-principal);
-    color: #fff;
+    background: var(--primary);
+    color: var(--white);
 }
 
-/* SEÇÃO HERO: Onde o visual é mais forte */
+/* ==========================================================================
+   HERO (ESTILO MOBILE-FIRST: O padrão é para Celular)
+   ========================================================================== */
 .hero {
-    padding: 4rem 0;
-    background: linear-gradient(to bottom, #fff, var(--cor-suave));
+    padding: 3rem 0;
     text-align: center;
 }
 
-.hero-text h1 {
-    font-size: 2.2rem;
-    color: var(--cor-principal);
-    margin-bottom: 1.5rem;
+.hero-content h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
 }
+.hero-content h1 span { color: var(--secondary); }
 
-.hero-text h1 span { color: var(--cor-secundaria); }
-
-.hero-text p {
-    font-size: 1.1rem;
+.hero-content p {
+    font-size: 1rem;
     margin-bottom: 2rem;
 }
 
 .foto-perfil {
-    width: 250px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 50%; /* Foto redonda transmite mais amabilidade */
-    border: 8px solid #fff;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 280px; /* Foto menor no celular para não ocupar a tela toda */
+    border-radius: 30px; /* Bordas curvadas passam mais acolhimento */
+    margin-top: 2rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
 }
 
 /* BOTÕES DE AÇÃO */
-.btn-principal, .btn-whatsapp {
+.btn-principal {
     display: inline-block;
-    background-color: var(--cor-secundaria);
-    color: #fff;
+    background: var(--secondary);
+    color: var(--white);
     padding: 1rem 2rem;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
-    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2);
     transition: transform 0.2s;
 }
-
 .btn-principal:hover { transform: scale(1.05); }
 
-/* CARDS DE SERVIÇOS */
-.secao-servicos { padding: 5rem 0; }
+/* ==========================================================================
+   GRID DE SERVIÇOS
+   ========================================================================== */
+.services {
+    padding: 4rem 0;
+    background: var(--white);
+}
 
 .grid-cards {
     display: grid;
-    grid-template-columns: 1fr; /* No celular, um card embaixo do outro */
+    grid-template-columns: 1fr; /* 1 coluna no celular para os cards ficarem grandes */
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
 }
 
 .card {
-    background: #fff;
     padding: 2.5rem;
+    background: var(--bg-light);
     border-radius: 20px;
-    text-align: center;
-    border: 1px solid #eee;
     transition: 0.3s;
 }
+.card:hover { border-color: var(--primary); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
 
-.card:hover { border-color: var(--cor-principal); }
-
-.card .emoji { font-size: 3rem; margin-bottom: 1rem; }
-
-/* SEÇÃO ACOLHIMENTO: O Diferencial */
-.secao-acolhimento {
-    padding: 5rem 0;
-    background-color: var(--cor-principal);
+/* ==========================================================================
+   CONTATO E FOOTER
+   ========================================================================== */
+.contact { padding: 5rem 0; }
+.btn-whatsapp {
+    display: inline-block;
+    background: #25d366; /* Cor padrão do WhatsApp */
     color: #fff;
-    border-radius: 40px 40px 0 0; /* Curva suave no topo da seção */
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 2rem;
 }
 
-.lista-beneficios {
-    list-style: none;
-    margin-top: 1.5rem;
-}
-
-.lista-beneficios li { margin-bottom: 0.8rem; font-weight: 500; }
-
-/* RODAPÉ */
-.rodape {
+.footer {
     padding: 3rem 0;
-    text-align: center;
-    background: #f4f4f4;
-    font-size: 0.9rem;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.85rem;
+    opacity: 0.9;
 }
 
-/* DICA PEDAGÓGICA: Media Queries (Responsividade)
-   Aqui dizemos ao navegador: "Se a tela tiver mais que 768px (Tablet/PC), 
-   mude o comportamento destes itens".
-*/
+/* ==========================================================================
+   INTELIGÊNCIA PARA DESKTOP (PC/Telas Largas)
+   DICA: Usamos @media para dizer: "A partir de 768px, mude estas coisas"
+   ========================================================================== */
 @media (min-width: 768px) {
+    
+    /* No PC, o Hero vira duas colunas (Texto e Foto lado a lado) */
     .flex-hero {
         display: flex;
         align-items: center;
         text-align: left;
+        gap: 4rem;
     }
+    
+    .hero-content { flex: 1.2; }
+    .hero-image { flex: 1; }
 
-    .hero-text { flex: 1.5; }
-    .hero-img-container { flex: 1; text-align: right; }
+    .hero-content h1 { font-size: 3.5rem; }
 
+    /* No PC, os serviços ficam em 3 colunas */
     .grid-cards {
-        grid-template-columns: repeat(3, 1fr); /* No PC, 3 colunas lado a lado */
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .hero-text h1 { font-size: 3.5rem; }
+    .logo { font-size: 1.4rem; }
 }
